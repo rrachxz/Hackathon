@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Founderfees — Source smarter</title>
+<style>
+/* ===== Tokens (Founderfees UI kit palette) ===== */
+:root{color-scheme:light;--navy:#0056FF;--blue:#2277FF;--ink:#080A18;--muted:#697086;--line:#E3E7FC;--bg:#F8F9FF;--green:#16845b;--red:#bd514b;--royal:#0056FF;--azure:#2277FF;--lavender:#E3E7FC;--futurewave:linear-gradient(115deg,#2277FF 0%,#8BB9FF 100%);--midnight:linear-gradient(110deg,#071B50 0%,#0056FF 100%);--shadow:none}
+/* Spacing scale: 8, 16, 24, 32, 48, 64 only */
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;text-align:left}
+button,input,textarea,select{font:inherit}button{cursor:pointer}
+p,.sub,.why,.flag,.footerhint,.muted{max-width:65ch}
+h1,h2,h3,p{margin:0}
+
+/* ===== App shell: grid, no positioned layout ===== */
+.app{display:grid;grid-template-columns:240px minmax(0,1fr);min-height:100vh}
+.sidebar{background:var(--royal);color:#fff;padding:24px 16px;display:flex;flex-direction:column;gap:8px}
+.brand{display:flex;align-items:center;gap:8px;padding:0 16px 24px;font-size:19px;font-weight:850;letter-spacing:-.5px}
+.brandmark{width:32px;height:32px;border-radius:10px;background:#fff;color:var(--royal);display:grid;place-items:center;font-weight:900}
+.navlabel{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:1.25px;padding:8px 16px}
+.nav{display:flex;flex-direction:column;gap:8px}
+.nav button{width:100%;border:0;background:transparent;color:#fff;text-align:left;padding:8px 16px;border-radius:8px;display:flex;align-items:center;gap:16px;font-size:14px;font-weight:700}
+.nav button.active,.nav button:hover{background:rgba(255,255,255,.18);font-weight:750}
+.ico{display:inline-flex;align-items:center;justify-content:center;width:24px;flex:none}
+.sidebottom{margin-top:auto;border-top:1px solid rgba(255,255,255,.25);padding:24px 16px 0;display:flex;align-items:center;gap:8px;font-size:12px;font-weight:650}
+.userdot{display:grid;place-items:center;flex:none;background:#fff;color:var(--royal);border-radius:50%;width:32px;height:32px;font-weight:800}
+.main{min-width:0;display:flex;flex-direction:column}
+.topbar{height:64px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 32px;position:sticky;top:0;z-index:4}
+.pagetitle{font-size:16px;font-weight:750;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.topright{display:flex;align-items:center;gap:24px;flex:none;white-space:nowrap;font-size:13px}
+.route{display:flex;align-items:center;gap:8px;font-weight:650;color:var(--ink)}
+.langsel{width:auto}
+.seg{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}.seg button{border:0;background:#fff;color:var(--ink);padding:8px 16px;font-weight:650}.seg button.on{background:var(--royal);color:#fff}
+.app[data-role=seller] .buyer-only,.app:not([data-role=seller]) .seller-only{display:none}
+.seed{color:var(--muted);font-size:12px;padding-left:24px;border-left:1px solid var(--line)}
+.content{width:100%;max-width:1280px;margin-inline:auto;padding:32px}
+.page{display:none}.page.active{display:block}
+
+/* ===== Type + headings ===== */
+.eyebrow{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--royal);font-weight:800}
+.heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin:8px 0 24px}
+.heading h1{font-size:28px;letter-spacing:-.8px;margin-bottom:8px;color:var(--ink)}
+.h2{font-size:20px;margin:8px 0;color:var(--navy)}
+.sub{color:var(--muted)}
+.sectiontitle{font-weight:750;color:var(--ink);font-size:15px;margin-bottom:16px}
+.muted{color:var(--muted);font-size:12px}
+.biglabel{display:block;font-weight:750;margin-bottom:8px}
+
+/* ===== Buttons, chips, badges: icon + text centred ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 24px;border-radius:8px;font-weight:650}
+.btn:hover{border-color:#9eb4c9}
+.btn.primary{background:var(--royal);color:#fff;border-color:var(--royal)}.btn.primary:hover{background:var(--azure);border-color:var(--azure)}
+.btn.small{padding:8px 16px;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:#EEF1FF;color:#183F9E;border-radius:24px;padding:8px 16px;font-size:11px}
+.badge{display:inline-flex;align-items:center;gap:8px;font-size:10px;font-weight:750;border-radius:24px;padding:8px;background:#EEF1FF;color:#183F9E}
+.badge.green{background:#E4F5ED;color:#14744E}.badge.amber{background:#FFF3D8;color:#936514}.badge.red{background:#FCE9E7;color:#A5413C}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+
+/* ===== Grids ===== */
+.grid{display:grid;gap:16px}
+.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:24px}
+.dashgrid{grid-template-columns:1.4fr 1fr}.detailgrid{grid-template-columns:1.3fr .7fr}
+.draftgrid,.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.specgrid,.formrow,.cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.specgrid{margin-top:16px}
+.formrow{display:grid;gap:16px;margin-bottom:16px}
+
+/* ===== Cards: equal height in a row, footers pushed down with mt-auto ===== */
+.card,.requestbox,.supplier{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px;box-shadow:var(--shadow)}
+.card,.requestbox{display:flex;flex-direction:column}
+.card.row{flex-direction:row}
+.card>.btn{align-self:flex-start}
+.statlabel{color:var(--muted);font-size:12px}
+.statnum{font-size:26px;font-weight:800;color:var(--ink);margin:8px 0}
+.statfoot{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--green)}
+.activity{display:flex;align-items:center;gap:16px;padding:16px 0;border-top:1px solid var(--line)}
+.activity:first-of-type{border-top:0}
+.activityicon{width:32px;height:32px;flex:none;border-radius:8px;background:#EEF1FF;display:grid;place-items:center}
+.activity strong{display:block;font-size:13px}
+.signal{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:12px}
+.signal:last-child{border:0}
+.riskbar{height:8px;background:#EDF1F5;border-radius:8px;overflow:hidden;margin:8px 0}.riskbar span{display:block;height:100%;border-radius:8px}
+.flag{display:flex;align-items:center;gap:8px;color:#9b6b10;background:#fff5db;padding:16px;border-radius:8px;font-size:12px;margin-top:16px}
+.footerhint{font-size:11px;color:#8997a6;margin-top:16px}
+
+/* ===== Forms ===== */
+textarea,input,select{width:100%;border:1px solid #D7DDF0;border-radius:8px;padding:8px 16px;background:#fff !important;color:var(--ink) !important;outline:none}
+textarea{min-height:128px;resize:vertical;padding:16px;border-radius:12px;appearance:none;-webkit-appearance:none}
+textarea:focus,input:focus,select:focus{border-color:var(--azure);outline:2px solid var(--azure);outline-offset:0}
+input::placeholder,textarea::placeholder{color:#E3E7FC;opacity:1}
+.field{margin:0}.field label{display:block;font-size:11px;font-weight:700;color:#65758a;margin-bottom:8px}
+.examples{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0 24px}
+.specitem{padding:16px;border:1px solid var(--line);border-radius:8px}
+.specitem label{display:block;font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.7px}
+.specitem input{border:0;padding:8px 0 0;font-weight:700;color:var(--ink) !important;border-radius:0}
+.stepper{display:flex;flex-wrap:wrap;gap:0;margin-bottom:24px}
+.step{font-size:12px;color:var(--muted);padding:8px 0;border-bottom:2px solid var(--line);margin-right:16px}
+.step.done{color:var(--ink);font-weight:700;border-color:var(--royal)}
+.big{font-size:24px;font-weight:850}
+
+/* ===== Suppliers ===== */
+.supplierlist{display:grid;gap:16px}
+.supplier{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px}
+.supplier h3{font-size:16px;color:var(--ink);margin-bottom:8px}
+.suppliermeta{font-size:12px;color:var(--muted)}
+.why{font-size:12px;color:#56687c}
+.supplierright{display:flex;flex-direction:column;gap:8px;min-width:160px;text-align:left}
+.score{font-size:23px;font-weight:850;color:var(--royal)}.score small,.price small{display:block;font-size:10px;color:var(--muted);font-weight:600}
+.price{font-size:18px;font-weight:800;color:var(--ink)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+
+/* ===== Tables ===== */
+.tablewrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{width:100%;border-collapse:collapse;min-width:680px}
+th,td{text-align:left;padding:16px;border-bottom:1px solid var(--line);font-size:12px}
+th{background:#F0F2FF;color:#4C5573;font-size:10px;text-transform:uppercase;letter-spacing:.7px}
+tr:last-child td{border-bottom:0}
+.highlight{background:#EEF1FF;font-weight:800;color:#073FCA}.good{color:var(--green);font-weight:750}
+.draft{flex:1;width:100%;min-height:320px;margin-bottom:16px;font-size:13px}
+
+.toast{position:fixed;bottom:24px;right:24px;background:var(--midnight);color:#fff;padding:16px 24px;border-radius:8px;box-shadow:var(--shadow);display:none;z-index:10}
+
+/* ===== Utilities (8px scale) ===== */
+.row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.between{justify-content:space-between}.end{justify-content:flex-end}
+.grow{flex:1;min-width:0}.w-192{width:192px}
+.mt-8{margin-top:8px}.mt-16{margin-top:16px}.mt-24{margin-top:24px}.mb-16{margin-bottom:16px}.mt-auto{margin-top:auto}
+
+/* ===== Responsive ===== */
+@media(max-width:900px){
+ .app{grid-template-columns:72px minmax(0,1fr)}.sidebar{padding:24px 8px}.brand{padding:0 8px 24px}
+ .brandname,.navlabel,.navtext,.sidebottom,.seed{display:none}.nav button{justify-content:center;padding:8px}
+ .content{padding:24px}.topbar{padding:0 24px}
+ .stats,.cols-4{grid-template-columns:repeat(2,minmax(0,1fr))}.dashgrid,.detailgrid{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+ .specgrid,.formrow,.draftgrid,.cols-2,.cols-3,.supplier{grid-template-columns:1fr}
+ .route{display:none}.w-192{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="app" data-role="buyer">
+<aside class="sidebar">
+  <div class="brand"><span class="brandmark">F</span><span class="brandname">Founderfees</span></div>
+  <div class="navlabel buyer-only">Workspace</div>
+  <nav class="nav buyer-only">
+    <button class="active" data-page="dashboard"><span class="ico">▦</span><span class="navtext">Overview</span></button>
+    <button data-page="new"><span class="ico">＋</span><span class="navtext">New request</span></button>
+    <button data-page="results"><span class="ico">⌕</span><span class="navtext">Supplier matches</span></button>
+    <button data-page="compare"><span class="ico">▤</span><span class="navtext">Cost comparison</span></button>
+    <button data-page="negotiate"><span class="ico">↗</span><span class="navtext">Negotiation</span></button>
+    <button data-page="deals"><span class="ico">✓</span><span class="navtext">Deal outcomes</span></button>
+  </nav>
+  <div class="navlabel mt-16 buyer-only">Workspace tools</div>
+  <nav class="nav buyer-only">
+    <button data-page="analyst"><span class="ico">◉</span><span class="navtext">Analyst queue</span></button>
+  </nav>
+  <div class="navlabel seller-only">Seller workspace</div><nav class="nav seller-only"><button data-page="s-inbox"><span class="ico">▤</span><span class="navtext">Inbox</span></button><button data-page="s-listings"><span class="ico">▦</span><span class="navtext">My listings</span></button><button data-page="s-profile"><span class="ico">◉</span><span class="navtext">Profile and trust</span></button></nav>
+  <div class="sidebottom"><span class="userdot">FF</span><span>Founderfees workspace<br/>Malaysia, SME importer</span></div>
+</aside>
+<main class="main">
+<header class="topbar"><h2 class="pagetitle" id="crumb">Overview</h2><div class="topright"><div class="seg"><button class="on" data-role="buyer" onclick="setRole('buyer')">Buyer</button><button data-role="seller" onclick="setRole('seller')">Seller</button></div><select id="sellAs" class="langsel seller-only" onchange="go(currentPage)" aria-label="Selling as"></select><select id="lang" class="langsel" onchange="setLang(this.value)" aria-label="Language"><option value="en">English</option><option value="ms">Bahasa Malaysia</option><option value="zh">中文</option></select><span class="route">Bangladesh to Malaysia</span><span class="seed">Seeded demo data</span></div></header>
+<div class="content">
+<section class="page active" id="dashboard"><div class="heading"><div><h1>Find the right supplier for your order</h1><p class="sub">Describe what you need in plain language. Founderfees parses it, ranks suppliers, compares landed cost and drafts your negotiation message.</p></div><button class="btn primary" onclick="go('new')">Create sourcing request</button></div>
+<h3 class="sectiontitle">Seeded supplier dataset</h3><div class="tablewrap"><table id="dashTable"><thead><tr><th>Supplier</th><th>Country</th><th>MOQ</th><th>Unit price</th><th>Risk</th></tr></thead><tbody></tbody></table></div><p class="footerhint">Records are illustrative seed data (30 suppliers, 60 listings), not live marketplace listings.</p></section>
+
+<section class="page" id="new">
+  <div class="heading"><div><h1>What are you looking to source?</h1><p class="sub">Write naturally. Founderfees will turn your brief into a structured specification.</p></div></div>
+  <div class="stepper"><span class="step done">1. Describe</span><span class="step">2. Confirm specs</span><span class="step">3. Compare suppliers</span></div>
+  <div class="requestbox">
+    <label class="biglabel">Your sourcing brief</label>
+    <textarea id="brief">I need 5,000 kraft paper coffee cups, 12oz, double wall, printed with my logo in two colours. Delivered to Port Klang within six weeks. Budget around 40 sen a cup.</textarea>
+    <div class="examples"><span class="muted">Try an example:</span><button class="chip" onclick="example(0)">Kraft paper coffee cups</button><button class="chip" onclick="example(1)">Cotton tote bags</button><button class="chip" onclick="example(2)">Shipping boxes</button></div>
+    <div class="row between"><span class="muted">Corridor focus: Bangladesh and Malaysia SME importers</span><button class="btn primary" onclick="parseBrief()">Parse my request</button></div>
+  </div>
+  <div id="specPanel" style="display:none" class="card mt-24">
+    <h2 class="h2">Check that we've got it right</h2><p class="sub">Edit any field before running the supplier match. Unclear information is flagged rather than guessed.</p>
+    <div class="grid specgrid">
+      <div class="specitem"><label>Product</label><input id="sProduct" value="Kraft paper coffee cup"/></div>
+      <div class="specitem"><label>Specification</label><input id="sSpec" value="12oz, double wall"/></div>
+      <div class="specitem"><label>Customisation</label><input id="sCustom" value="Two-colour logo print"/></div>
+      <div class="specitem"><label>Quantity (units)</label><input id="sQty" type="number" value="5000"/></div>
+      <div class="specitem"><label>Target unit price (MYR)</label><input id="sPrice" type="number" step=".01" value=".40"/></div>
+      <div class="specitem"><label>Destination</label><input id="sDest" value="Port Klang, Malaysia"/></div>
+      <div class="specitem"><label>Lead time (days)</label><input id="sLead" type="number" value="42"/></div>
+      <div class="specitem"><label>Currency</label><input value="MYR" disabled/></div>
+      <div class="specitem"><label>Parse confidence</label><input value="High, 1 field to verify" disabled/></div>
+    </div>
+    <div class="flag"><span class="ico">⚑</span><span>Please confirm print placement and artwork readiness with the supplier before production. The brief does not specify either detail.</span></div>
+    <div class="row end mt-24"><button class="btn" onclick="document.getElementById('specPanel').style.display='none'">Edit brief</button><button class="btn primary" onclick="runMatch()">Confirm specification & find suppliers</button></div>
+  </div>
+</section>
+
+<section class="page" id="results">
+  <div class="heading"><div><h1>Your best-fit suppliers</h1><p class="sub">Ranked by specification fit, price, MOQ, lead time and supplier risk.</p></div><button class="btn" onclick="go('compare')">Compare landed cost</button></div>
+  <div class="row between mb-16"><div><strong id="resultProduct">Kraft paper coffee cups</strong><div class="muted" id="resultMeta">5,000 units, Port Klang, 42-day deadline</div></div><span class="badge green">Seeded demo data</span></div>
+  <div class="supplierlist" id="supplierList"></div>
+  <p class="footerhint">Match weights: specification fit 35%, price fit 25%, MOQ fit 15%, lead time fit 15%, supplier risk 10%. Supplier records and estimates in this prototype are illustrative seed data, not live marketplace quotes.</p>
+</section>
+
+<section class="page" id="compare">
+  <div class="heading"><div><h1>Compare what you'll actually pay</h1><p class="sub">The lowest unit price isn't always the lowest landed cost.</p></div><button class="btn primary" onclick="go('negotiate')">Negotiate a supplier</button></div>
+  <div class="mb-16"><div class="row between"><div><strong>Order: <span id="compareQty">5,000</span> <span id="compareProduct">kraft paper coffee cups</span></strong><div class="muted">Destination: <span id="compareDest">Port Klang, Malaysia</span>, MYR estimates</div></div><span class="badge amber">Freight & duty are estimates (weight and origin based)</span></div></div>
+  <div class="tablewrap"><table id="costTable"><thead><tr><th>Cost component</th><th>Dhaka Pack Co.</th><th>Chattogram EcoPack</th><th>GreenCup Industries</th></tr></thead><tbody></tbody></table></div>
+  <div class="grid cols-2 mt-16"><div><div class="statlabel">Lowest unit price</div><div class="big" id="lowUnit"></div><div class="muted" id="lowUnitSub"></div></div><div><div class="statlabel">Lowest landed cost</div><div class="big good" id="lowLanded"></div><div class="muted" id="lowLandedSub"></div></div></div><div class="flag" id="costFlag"></div>
+</section>
+
+<section class="page" id="negotiate">
+  <div class="heading"><div><h1>Start a better supplier conversation</h1><p class="sub">Editable opening message with a supplier-language version and practical strategy hints.</p></div><span class="badge amber">Human review before sending</span></div>
+  <div class="row mb-16"><div class="grow"><strong id="negSupplier">Chattogram EcoPack</strong><div class="muted" id="negMeta"></div></div><div class="field w-192"><label>Negotiation target</label><input id="targetPrice" type="number" step=".01" value=".36"/></div><button class="btn" onclick="generateDraft()">Regenerate draft</button></div>
+  <div class="grid draftgrid">
+    <div class="card"><h3 class="sectiontitle">English draft, Editable</h3><textarea class="draft" id="englishDraft">Hello,
+
+We are interested in placing an order for 5,000 kraft paper coffee cups (12oz, double wall) with two-colour logo printing, delivered to Port Klang.
+
+Your quoted price is RM 0.38 per cup. Could you offer RM 0.36 per cup for this quantity?
+
+We would also like to arrange a pre-production sample and confirm a production and shipping timeline within 42 days. Please share your sample cost, payment milestones and best offer.
+
+Thank you. We look forward to working together.</textarea><button class="btn small mt-auto" onclick="copyDraft('englishDraft')">Copy English draft</button></div>
+    <div class="card"><h3 class="sectiontitle">Bengali version, Review translation</h3><textarea class="draft" id="translatedDraft">হ্যালো,
+
+আমরা পোর্ট ক্ল্যাং-এ ডেলিভারির জন্য ৫,০০০টি ১২ আউন্স ডাবল-ওয়াল ক্রাফট পেপার কফি কাপ দুই রঙের লোগো প্রিন্টসহ অর্ডার করতে আগ্রহী।
+
+আপনাদের প্রস্তাবিত দাম প্রতি কাপে RM ০.৩৮। এই পরিমাণের জন্য কি প্রতি কাপে RM ০.৩৬ দাম দিতে পারবেন?
+
+আমরা উৎপাদনের আগে একটি নমুনা নিতে এবং ৪২ দিনের মধ্যে উৎপাদন ও শিপিংয়ের সময়সূচি নিশ্চিত করতে চাই। অনুগ্রহ করে নমুনার খরচ, পেমেন্টের ধাপ এবং আপনাদের সেরা প্রস্তাব জানান।
+
+ধন্যবাদ। একসঙ্গে কাজ করার অপেক্ষায় রইলাম।</textarea><button class="btn small mt-auto" onclick="copyDraft('translatedDraft')">Copy Bengali version</button></div>
+  </div>
+  <div class="mt-24"><h3 class="sectiontitle">Supplier reply</h3><div id="liveQuote" class="flag" style="display:none"></div><div class="row"><button class="btn" onclick="loadReply()">Load sample supplier reply</button><span class="muted">Seeded Bengali sample. Translating any pasted reply needs a translation model.</span></div><div class="grid cols-2 mt-16" id="replyBox" style="display:none"><div class="field"><label>Original (Bengali)</label><textarea class="draft" readonly id="replyOrig"></textarea></div><div class="field"><label>Translation</label><textarea class="draft" readonly id="replyTr"></textarea></div></div><div class="flag" id="replyFlag" style="display:none"></div></div>
+<div class="card mt-16"><h3 class="sectiontitle">Negotiation strategy hints</h3><div class="signal"><span>MOQ leverage</span><strong class="good">Strong, Your order exceeds MOQ</strong></div><div class="signal"><span>Price position</span><strong>5.3% below current quote target</strong></div><div class="signal"><span>Suggested approach</span><strong>Ask for price reduction + sample terms</strong></div><div class="signal"><span>Payment protection</span><strong>Request staged payment after sample approval</strong></div><div class="row mt-16"><button class="btn primary" onclick="toast('Draft marked ready for analyst review. No message was sent.')">Mark ready for review</button><button class="btn" onclick="createRfq()">Create negotiation thread</button></div><p class="footerhint">This prototype does not send external messages. Translation and technical details should be checked by a human before sending.</p></div>
+</section>
+
+<section class="page" id="deals">
+  <div class="heading"><div><h1>Record a deal outcome</h1><p class="sub">Every outcome improves future supplier recommendations and negotiation targets.</p></div></div>
+  <div class="card"><h3 class="sectiontitle">Supplier deal record</h3><div class="formrow">
+    <div class="field"><label>Supplier</label><select id="dealSupplier"><option>Chattogram EcoPack</option><option>Dhaka Pack Co.</option><option>GreenCup Industries</option></select></div>
+    <div class="field"><label>Final agreed unit price (MYR)</label><input id="dealPrice" type="number" step=".01" value=".36"/></div>
+    <div class="field"><label>Final MOQ</label><input id="dealMoq" type="number" value="5000"/></div>
+    <div class="field"><label>Promised lead time (days)</label><input id="promised" type="number" value="30"/></div>
+    <div class="field"><label>Actual lead time (days)</label><input id="actual" type="number" placeholder="Enter after delivery"/></div>
+    <div class="field"><label>Buyer satisfaction</label><select id="satisfaction"><option>5, Very satisfied</option><option>4, Satisfied</option><option>3, Neutral</option><option>2, Dissatisfied</option><option>1, Very dissatisfied</option></select></div>
+  </div>
+  <div class="formrow"><div class="field"><label>Sample ordered?</label><select id="sample"><option>Yes</option><option>No</option></select></div><div class="field"><label>Sample passed?</label><select id="passed"><option>Yes</option><option>No</option><option>Pending</option></select></div><div class="field"><label>Would you reorder?</label><select id="reorder"><option>Yes</option><option>No</option><option>Not sure</option></select></div></div>
+  <div class="row"><button class="btn primary" onclick="saveDeal()">Save deal outcome</button><span class="muted" id="dealSaved"></span></div></div>
+  <div class="card mt-16"><h3 class="sectiontitle">Recorded outcomes</h3><div id="dealHistory" class="muted">No deal outcomes recorded in this session yet.</div></div>
+</section>
+
+<section class="page" id="analyst">
+  <div class="heading"><div><h1>Analyst review queue</h1><p class="sub">Human judgement where the sourcing process needs it most.</p></div></div>
+  <div class="card"><div class="activity"><div class="grow"><strong>Kraft paper coffee cups, Malaysia buyer</strong><div class="muted">Parsed spec ready, 3 suppliers matched, Risk signals checked</div></div><span class="badge amber">Needs approval</span><button class="btn small" onclick="go('results')">Review</button></div><div class="activity"><div class="grow"><strong>Corrugated shipping boxes, Malaysia buyer</strong><div class="muted">One supplier has incomplete certification information</div></div><span class="badge amber">Check risk</span><button class="btn small" onclick="toast('Analyst review opened for shipping boxes.')">Review</button></div></div>
+  <div class="mt-24"><h3 class="sectiontitle">Analyst responsibilities</h3><div class="grid cols-3"><div><strong>Validate specifications</strong><p class="muted">Correct ambiguous fields before search.</p></div><div><strong>Review shortlist</strong><p class="muted">Reorder, add or remove suppliers with a reason.</p></div><div><strong>Approve communication</strong><p class="muted">Edit negotiation drafts before the buyer sends them.</p></div></div></div>
+</section>
+<section class="page" id="s-inbox"><div class="heading"><div><h1>Buyer requests</h1><p class="sub">Importers who started a negotiation with you. Read the message in Bengali or English, then send your quote.</p></div></div><div id="inbox"></div><div id="rfqDetail"></div></section>
+<section class="page" id="s-listings"><div class="heading"><div><h1>Your listing</h1><p class="sub">Buyers see these numbers in their ranked shortlist and landed cost comparison.</p></div></div><div class="card" id="listForm"></div></section>
+<section class="page" id="s-profile"><div class="heading"><div><h1>Profile and trust</h1><p class="sub">These are the signals behind your risk band. Buyers see every one of them.</p></div></div><div class="card" id="profBox"></div></section>
+</div></main></div>
+<div class="toast" id="toast"></div>
+<script>
+let suppliers=[],costData=null,lastParsed=null;
+async function api(path,body){const r=await fetch(path,body===undefined?{}:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});const j=await r.json();if(!r.ok)throw new Error(j.error||'Request failed');return j}
+const val=id=>document.getElementById(id).value;
+function formData(){return{product:val('sProduct'),specification:val('sSpec'),customisation:val('sCustom'),quantity:val('sQty'),targetPrice:val('sPrice'),destination:val('sDest'),leadTime:val('sLead')}}
+let currentPage="dashboard", deals=[];
+function go(page){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));document.getElementById('crumb').textContent=({dashboard:"Overview",new:"New request",results:"Supplier matches",compare:"Cost comparison",negotiate:"Negotiation",deals:"Deal outcomes",analyst:"Analyst queue"})[page];currentPage=page;if(page==="results")renderSuppliers();if(page==="compare"){renderCosts();renderFindings();}if(page==="s-inbox")renderInbox();if(page==="s-listings")renderListings();if(page==="s-profile")renderProfile();if(page==="negotiate")renderLive();applyLang()}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.page)));
+function example(i){let a=["I need 5,000 kraft paper coffee cups, 12oz, double wall, printed with my logo in two colours. Delivered to Port Klang within six weeks. Budget around 40 sen a cup.","I need 1,500 organic cotton tote bags, natural colour, 38 by 42 cm, one-colour logo print. Ship to Port Klang within 45 days. Target price RM 4.50 each.","I need 2,000 corrugated shipping boxes, 5-ply, 30 by 20 by 15 cm, custom printed. Deliver to Port Klang within 30 days. Budget RM 2.20 per box."];document.getElementById('brief').value=a[i];}
+async function parseBrief(quiet){try{const p=await api('/api/parse',{text:val('brief')});lastParsed=p;const f=(id,k)=>{const v=p[k].value;document.getElementById(id).value=v===null?'':v};f('sProduct','product');f('sSpec','specification');f('sCustom','customisation');f('sQty','quantity');f('sPrice','target_unit_price');f('sLead','lead_time_days');document.getElementById('sDest').value=[p.destination_port.value,p.destination_country.value].filter(Boolean).join(', ');document.getElementById('specPanel').style.display='flex';if(!quiet){document.getElementById('specPanel').scrollIntoView({behavior:'smooth'});toast(p.missing_fields.length?'Parsed. Please fill in: '+p.missing_fields.join(', ')+'.':'Specification parsed ('+p.source+', '+p.overall_confidence+' confidence).')}}catch(e){toast('Parse failed: '+e.message)}}
+async function loadShortlist(){const r=await api('/api/shortlist',{form:formData(),rawText:val('brief')});suppliers=r.suppliers;costData=r.comparison;refreshSupplierUI();return r}
+async function runMatch(){try{const r=await loadShortlist();let qty=+val('sQty')||0;document.getElementById('resultProduct').textContent=val('sProduct');document.getElementById('resultMeta').textContent=qty.toLocaleString()+' units, '+val('sDest')+', '+(val('sLead')||'any')+'-day deadline';document.getElementById('compareProduct').textContent=val('sProduct').toLowerCase();document.getElementById('compareDest').textContent=val('sDest');document.getElementById('compareQty').textContent=qty.toLocaleString();go('results');toast(r.suppliers.length?'Specification confirmed. Ranked shortlist generated.':(r.message||'No suppliers matched.'))}catch(e){toast('Match failed: '+e.message)}}
+function refreshSupplierUI(){const e=document.getElementById('sellAs');e.innerHTML=suppliers.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');e.selectedIndex=0;document.getElementById('dealSupplier').innerHTML=suppliers.map(x=>`<option>${x.name}</option>`).join('');if(suppliers[0]){document.getElementById('negSupplier').textContent=suppliers[0].name;setNegMeta(suppliers[0])}renderSuppliers()}
+function setNegMeta(s){document.getElementById('negMeta').textContent=s.country+', Working language: '+(s.country==='Bangladesh'?'Bengali':'English (Bengali draft optional)')+', Quote: RM '+s.unit.toFixed(2)+'/unit'}
+function renderSuppliers(){let qty=+document.getElementById('sQty').value||5000;document.getElementById('supplierList').innerHTML=!suppliers.length?'<div class="card"><strong>No suppliers match this specification.</strong><div class="muted mt-8">Try widening your quantity or lead time.</div></div>':suppliers.map(s=>`<div class="supplier"><div><h3>${s.name}</h3><div class="suppliermeta">${s.country}, ${s.region}, ${s.source}</div><div class="badges"><span class="badge ${s.band==='Low'?'green':'amber'}">${s.band} risk</span>${s.verified?'<span class="badge">✓ Verified</span>':'<span class="badge amber">Unverified</span>'}<span class="badge">${s.cert}</span><span class="badge">MOQ ${s.moq.toLocaleString()}</span></div><div class="why">${s.reason}</div><div class="muted mt-8">Lead time: ${s.lead} days, Response rate: ${s.response}%, ${s.years} years active</div></div><div class="supplierright"><div class="score">${s.score}%<small>MATCH SCORE</small></div><div class="price">RM ${s.unit.toFixed(2)}<small class="muted">per unit</small></div><div class="actions mt-auto"><button class="btn small" onclick="showRisk(${s.id})">Risk details</button><button class="btn small primary" onclick="selectSupplier(${s.id})">Negotiate</button></div></div></div>`).join('');}
+async function showRisk(id){let s=suppliers.find(x=>x.id===id);let g=s.guidance;try{const r=await api('/api/risk/'+s.supplierId);g=r.guidance}catch(e){}alert(`${s.name}, ${s.band} risk (${s.risk}/100) for this listing\n\nSignals:\n- ${s.riskText.split('; ').join('\n- ')}\n\nBuyer guidance: ${g}.`)}
+function selectSupplier(id){let s=suppliers.find(x=>x.id===id);document.getElementById('negSupplier').textContent=s.name;setNegMeta(s);document.getElementById('targetPrice').value=(s.unit*.95).toFixed(2);go('negotiate');generateDraft()}
+async function renderCosts(){const q=+val('sQty')||0;if(!suppliers.length||!q){document.querySelector('#costTable tbody').innerHTML='';costData=null;return renderFindings()}try{costData=await api('/api/cost',{suppliers,quantity:q,targetPrice:+val('sPrice')||null})}catch(e){return toast('Cost failed: '+e.message)}const rows=costData.rows,arr=[['Goods cost','goodsCost'],['Tooling / plate setup','toolingCost'],['Freight estimate','freightCost'],['Import duty estimate','dutyCost'],['Sales tax estimate','taxCost'],['Platform fee (demo flat fee)','platformFee'],['Total landed cost','totalLandedCost'],['Landed cost per unit','landedCostPerUnit']];document.querySelector('#costTable thead').innerHTML='<tr><th>Cost component</th>'+rows.map(r=>`<th>${r.name}</th>`).join('')+'</tr>';document.querySelector('#costTable tbody').innerHTML=arr.map((a,i)=>`<tr><td>${a[0]}</td>${rows.map(r=>`<td class="${i>=6?'highlight':''}">${i===7?'RM '+r[a[1]].toFixed(3):'RM '+r[a[1]].toLocaleString('en-MY',{minimumFractionDigits:2,maximumFractionDigits:2})}</td>`).join('')}</tr>`).join('');renderFindings()}
+function bn(x){return String(x).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d])}
+function bnDraft(){}
+async function generateDraft(){let s=suppliers.find(x=>x.name===document.getElementById('negSupplier').textContent)||suppliers[0];if(!s)return toast('Run a match first.');try{const d=await api('/api/negotiate',{form:formData(),supplier:s,targetPrice:+val('targetPrice')||null});document.getElementById('englishDraft').value=d.englishDraft;document.getElementById('translatedDraft').value=d.bengaliDraft;toast('Negotiation draft updated.')}catch(e){toast('Draft failed: '+e.message)}}
+function copyDraft(id){let el=document.getElementById(id);el.select();document.execCommand('copy');toast('Draft copied to clipboard.');}
+function saveDeal(){let d={supplier:document.getElementById('dealSupplier').value,price:document.getElementById('dealPrice').value,moq:document.getElementById('dealMoq').value,lead:document.getElementById('actual').value||'Pending',rating:document.getElementById('satisfaction').value,reorder:document.getElementById('reorder').value};deals.push(d);document.getElementById('dealHistory').innerHTML=deals.map(x=>`<div class="activity"><div class="activityicon">✓</div><div><strong>${x.supplier}, RM ${x.price}/unit</strong><div class="muted">MOQ ${x.moq}, Actual lead time: ${x.lead} days, ${x.rating}, Reorder: ${x.reorder}</div></div></div>`).join('');document.getElementById('dealSaved').textContent='✓ Outcome saved in this session';toast('Deal outcome recorded.');}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(window._toast);window._toast=setTimeout(()=>t.style.display='none',3000);}
+
+const T={"Inbox":["Peti masuk","收件箱"],"My listings":["Senarai saya","我的商品"],"Profile and trust":["Profil dan kepercayaan","资料与信任"],"Overview":["Ringkasan","概览"],"New request":["Permintaan baharu","新建需求"],"Supplier matches":["Padanan pembekal","供应商匹配"],"Cost comparison":["Perbandingan kos","成本对比"],"Negotiation":["Rundingan","谈判"],"Deal outcomes":["Hasil perjanjian","交易结果"],"Analyst queue":["Baris gilir penganalisis","分析师队列"],"Workspace":["Ruang kerja","工作区"],"Workspace tools":["Alat ruang kerja","工作区工具"],
+"Find the right supplier for your order":["Cari pembekal yang sesuai untuk pesanan anda","为您的订单找到合适的供应商"],"What are you looking to source?":["Apa yang anda ingin dapatkan?","您想采购什么？"],"Your best-fit suppliers":["Pembekal paling sesuai untuk anda","最匹配的供应商"],"Compare what you'll actually pay":["Bandingkan apa yang sebenarnya anda bayar","对比您实际要支付的费用"],"Start a better supplier conversation":["Mulakan perbualan pembekal yang lebih baik","开启更好的供应商沟通"],"Record a deal outcome":["Rekod hasil perjanjian","记录交易结果"],"Analyst review queue":["Baris gilir semakan penganalisis","分析师审核队列"],
+"Create sourcing request":["Buat permintaan sumber","创建采购需求"],"Parse my request":["Huraikan permintaan saya","解析我的需求"],"Confirm specification & find suppliers":["Sahkan spesifikasi & cari pembekal","确认规格并查找供应商"],"Edit brief":["Edit ringkasan","修改需求"],"Compare landed cost":["Bandingkan kos mendarat","对比到岸成本"],"Negotiate a supplier":["Runding dengan pembekal","与供应商谈判"],"Negotiate":["Runding","谈判"],"Risk details":["Butiran risiko","风险详情"],"Regenerate draft":["Jana semula draf","重新生成草稿"],"Copy English draft":["Salin draf Inggeris","复制英文草稿"],"Mark ready for review":["Tandakan sedia untuk semakan","标记为待审核"],"Create negotiation thread":["Cipta utas rundingan","创建谈判线程"],"Save deal outcome":["Simpan hasil perjanjian","保存交易结果"],
+"1. Describe":["1. Huraikan","1. 描述"],"2. Confirm specs":["2. Sahkan spesifikasi","2. 确认规格"],"3. Compare suppliers":["3. Bandingkan pembekal","3. 对比供应商"],"Your sourcing brief":["Ringkasan sumber anda","您的采购需求"],"Supplier reply":["Balasan pembekal","供应商回复"],"Load sample supplier reply":["Muatkan sampel balasan pembekal","加载示例供应商回复"],"Negotiation strategy hints":["Petua strategi rundingan","谈判策略提示"],"Seeded supplier dataset":["Set data pembekal contoh","示例供应商数据集"],"Cost component":["Komponen kos","成本项目"]};
+const PAGES={"s-inbox":"Inbox","s-listings":"My listings","s-profile":"Profile and trust",dashboard:"Overview",new:"New request",results:"Supplier matches",compare:"Cost comparison",negotiate:"Negotiation",deals:"Deal outcomes",analyst:"Analyst queue"};
+const REPLY={orig:"আপনার প্রস্তাবের জন্য ধন্যবাদ। আমরা প্রতি কাপ RM ০.৩৭ দিতে পারি, কিন্তু ৫,০০০ কাপের নিচে হলে নয়। নমুনা ৭ দিনে পাঠানো যাবে, নমুনার খরচ আপনাকে দিতে হবে। পেমেন্ট ৫০% অগ্রিম।",
+en:["Thank you for your offer. We can do RM 0.37 per cup, but not below 5,000 cups. The sample can be sent in 7 days; you pay the sample cost. Payment is 50% upfront.","Concession detected: unit price RM 0.37. Watch the terms: 50% upfront payment and the sample cost falls on you."],
+ms:["Terima kasih atas tawaran anda. Kami boleh beri RM 0.37 setiap cawan, tetapi tidak untuk kurang daripada 5,000 cawan. Sampel boleh dihantar dalam 7 hari; kos sampel ditanggung oleh anda. Bayaran ialah 50% pendahuluan.","Konsesi dikesan: harga seunit RM 0.37. Perhatikan syarat: bayaran pendahuluan 50% dan kos sampel ditanggung oleh anda."],
+zh:["感谢您的报价。我们可以给到每个杯子 RM 0.37，但订单不能少于 5,000 个。样品可在 7 天内寄出，样品费由您承担。付款为预付 50%。","检测到让步：单价 RM 0.37。请留意条款：预付 50%，样品费由您承担。"]};
+let lang="en",replyOn=false;
+function setLang(l){lang=l;document.documentElement.lang=l==="zh"?"zh":l==="ms"?"ms":"en";applyLang()}
+function applyLang(){const i=lang==="ms"?0:1;
+ document.querySelectorAll('.navtext,.navlabel,.heading h1,.btn,.sectiontitle,.step,.biglabel,th').forEach(el=>{if(!el.dataset.en&&el.children.length===0)el.dataset.en=el.textContent.trim().replace(/\u2019/g,"'");const k=el.dataset.en,t=T[k];if(t)el.textContent=lang==="en"?k:t[i]});
+ const k=PAGES[currentPage],t=T[k];document.getElementById('crumb').textContent=lang==="en"||!t?k:t[i];
+ if(replyOn)renderReply()}
+function loadReply(){replyOn=true;renderReply()}
+function renderReply(){const r=REPLY[lang];document.getElementById('replyBox').style.display='grid';document.getElementById('replyOrig').value=REPLY.orig;document.getElementById('replyTr').value=r[0];const f=document.getElementById('replyFlag');f.style.display='flex';f.textContent=r[1]}
+let rfqs=[];
+function fillSel(){const e=document.getElementById('sellAs');if(!e.options.length){e.innerHTML=suppliers.map(x=>`<option value="${x.id}">${x.name}</option>`).join('');e.selectedIndex=0}}
+const me=()=>{fillSel();return suppliers.find(x=>x.id==document.getElementById('sellAs').value)};
+function setRole(r){document.querySelector('.app').dataset.role=r;document.querySelectorAll('.seg button').forEach(b=>b.classList.toggle('on',b.dataset.role===r));go(r==='seller'?'s-inbox':'dashboard')}
+function createRfq(){let g=id=>document.getElementById(id),s=suppliers.find(x=>x.name===g('negSupplier').textContent)||suppliers[1];rfqs.push({id:rfqs.length+1,sid:s.id,product:g('sProduct').value,spec:g('sSpec').value+', '+g('sCustom').value,qty:+g('sQty').value||5000,dest:g('sDest').value,lead:+g('sLead').value||42,ask:+g('targetPrice').value||s.unit,en:g('englishDraft').value,bn:g('translatedDraft').value,status:'New',quote:null});toast('Sent to '+s.name+'. Switch to Seller to reply.')}
+function renderInbox(){const m=me(),l=rfqs.filter(r=>r.sid===m.id);document.getElementById('rfqDetail').innerHTML='';document.getElementById('inbox').innerHTML=l.length?`<div class="tablewrap"><table><thead><tr><th>Product</th><th>Quantity</th><th>Destination</th><th>Needed within</th><th>Buyer ask</th><th>Status</th><th></th></tr></thead><tbody>${l.map(r=>`<tr><td>${r.product}</td><td>${r.qty.toLocaleString()}</td><td>${r.dest}</td><td>${r.lead} days</td><td>RM ${r.ask.toFixed(2)}</td><td><span class="badge ${r.status==='New'?'amber':'green'}">${r.status}</span></td><td><button class="btn small" onclick="openRfq(${r.id})">Open</button></td></tr>`).join('')}</tbody></table></div>`:`<p class="muted">No buyer requests for ${m.name} yet. On the buyer side, open Negotiation and choose Create negotiation thread.</p>`}
+function openRfq(id){const r=rfqs.find(x=>x.id===id),m=me(),q=r.quote||{price:m.unit,moq:m.moq,lead:m.lead,sample:0,pay:'30% deposit, 70% before shipping',note:''};document.getElementById('rfqDetail').innerHTML=`<h3 class="sectiontitle mt-24">Request #${r.id}: ${r.product}</h3><p class="sub">${r.spec}. ${r.qty.toLocaleString()} units to ${r.dest} within ${r.lead} days.</p><div class="grid cols-2 mt-16"><div class="field"><label>Message in Bengali</label><textarea class="draft" readonly>${r.bn}</textarea></div><div class="field"><label>Message in English</label><textarea class="draft" readonly>${r.en}</textarea></div></div><h3 class="sectiontitle mt-16">Your quote</h3><div class="formrow"><div class="field"><label>Unit price (MYR)</label><input id="qPrice" type="number" step=".01" value="${q.price}"></div><div class="field"><label>MOQ</label><input id="qMoq" type="number" value="${q.moq}"></div><div class="field"><label>Lead time (days)</label><input id="qLead" type="number" value="${q.lead}"></div><div class="field"><label>Sample cost (MYR)</label><input id="qSample" type="number" value="${q.sample}"></div><div class="field"><label>Payment terms</label><select id="qPay"><option>30% deposit, 70% before shipping</option><option>50% upfront</option><option>100% before shipping</option><option>Letter of credit</option></select></div></div><div class="field"><label>Note to buyer</label><textarea id="qNote">${q.note}</textarea></div><div class="row mt-16"><button class="btn primary" onclick="sendQuote(${r.id})">Send quote</button></div>`;document.getElementById('qPay').value=q.pay}
+function sendQuote(id){const r=rfqs.find(x=>x.id===id),g=i=>document.getElementById(i);r.quote={price:+g('qPrice').value,moq:+g('qMoq').value,lead:+g('qLead').value,sample:+g('qSample').value||0,pay:g('qPay').value,note:g('qNote').value};r.status='Quoted';toast('Quote sent to the buyer.');renderInbox()}
+function renderLive(){const n=document.getElementById('negSupplier').textContent,r=[...rfqs].reverse().find(x=>x.quote&&suppliers.find(s=>s.id===x.sid).name===n),b=document.getElementById('liveQuote');if(!r){b.style.display='none';return}const q=r.quote;b.style.display='block';b.textContent=`Quote received from ${n}: RM ${q.price.toFixed(2)} per unit, MOQ ${q.moq.toLocaleString()}, lead time ${q.lead} days, sample cost RM ${q.sample.toFixed(2)}, payment ${q.pay}.`+(q.note?' Note: '+q.note:'')}
+function renderListings(){const m=me();document.getElementById('listForm').innerHTML=`<div class="formrow"><div class="field"><label>Product</label><input value="Kraft paper coffee cup, 12oz, double wall" disabled></div><div class="field"><label>Unit price (MYR)</label><input id="lPrice" type="number" step=".01" value="${m.unit}"></div><div class="field"><label>MOQ</label><input id="lMoq" type="number" value="${m.moq}"></div><div class="field"><label>Lead time (days)</label><input id="lLead" type="number" value="${m.lead}"></div><div class="field"><label>Tooling or plate setup (MYR)</label><input id="lTool" type="number" value="${m.tooling}"></div></div><div class="row"><button class="btn primary" onclick="saveListing()">Save listing</button></div><p class="footerhint">Lower tooling and shorter lead time improve your landed cost ranking against other suppliers.</p>`}
+function saveListing(){const m=me(),g=i=>+document.getElementById(i).value;m.unit=g('lPrice');m.moq=g('lMoq');m.lead=g('lLead');m.tooling=g('lTool');toast('Listing saved. Buyers now see the new numbers.')}
+function renderProfile(){const m=me(),l=rfqs.filter(r=>r.sid===m.id),a=l.filter(r=>r.quote).length;document.getElementById('profBox').innerHTML=`<div class="signal"><span>Risk band</span><strong>${m.band}, score ${m.risk}/100</strong></div><div class="signal"><span>Years active</span><strong>${m.years}</strong></div><div class="signal"><span>Verification</span><strong>${m.verified?'Verified':'Not verified'}</strong></div><div class="signal"><span>Marketplace response rate</span><strong>${m.response}%</strong></div><div class="signal"><span>Requests answered on Founderfees</span><strong>${l.length?a+' of '+l.length:'No requests yet'}</strong></div><div class="signal"><span>Certifications</span><strong>${m.cert}</strong></div><div class="row mt-24"><div class="field grow"><label>Add a certification</label><input id="newCert" placeholder="e.g. ISO 22000"></div><button class="btn" onclick="addCert()">Add certification</button></div>`}
+function addCert(){const m=me(),v=document.getElementById('newCert').value.trim();if(!v)return;m.cert+=', '+v;m.risk=Math.max(0,m.risk-5);m.band=m.risk<30?'Low':'Medium';toast('Certification added. Your risk score improved.');renderProfile()}
+function tot(x,q){return x.unit*q+x.tooling+x.freight+x.duty+x.tax+150}
+async function renderDash(){try{const rows=await api('/api/dataset');document.querySelector('#dashTable tbody').innerHTML=rows.map(x=>`<tr><td>${x.name}</td><td>${x.country}</td><td>${x.moq.toLocaleString()}</td><td>RM ${x.unit.toFixed(2)}</td><td>${x.band}</td></tr>`).join('')}catch(e){toast('Dataset failed: '+e.message)}}
+function renderFindings(){const g=id=>document.getElementById(id);if(!costData){['lowUnit','lowUnitSub','lowLanded','lowLandedSub','costFlag'].forEach(i=>g(i).textContent='');return}const t=+val('sPrice')||0,u=costData.lowestUnit,l=costData.lowestLanded;g('lowUnit').textContent='RM '+u.unit.toFixed(2);g('lowUnitSub').textContent=u.name+(t?', RM '+Math.abs(t-u.unit).toFixed(2)+(u.unit<=t?' below':' above')+' your target':'');g('lowLanded').textContent='RM '+l.landedPerUnit.toFixed(3)+' per unit';g('lowLandedSub').textContent=l.name+', lowest total estimated spend';g('costFlag').textContent=costData.insightMessage}
+(async()=>{await parseBrief(true);try{await loadShortlist();await renderCosts()}catch(e){toast('Startup failed: '+e.message)}renderDash()})();
+</script>
+</body></html>
