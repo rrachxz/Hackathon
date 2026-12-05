@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundersfees.dev/contracts/supplier.schema.json",
+  "title": "Supplier",
+  "description": "A marketplace supplier record used by the risk scorer and matcher.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "supplier_id",
+    "company_name",
+    "country",
+    "region",
+    "source_marketplace",
+    "categories",
+    "years_active",
+    "verified_status",
+    "response_rate",
+    "certifications",
+    "deal_history",
+    "risk_score",
+    "risk_band",
+    "risk_reasons"
+  ],
+  "properties": {
+    "supplier_id": { "type": "string", "pattern": "^SUP-[0-9]{3,}$" },
+    "company_name": { "type": "string", "minLength": 1 },
+    "country": {
+      "type": "string",
+      "enum": ["China", "India", "Vietnam", "Malaysia", "Bangladesh"]
+    },
+    "region": { "type": "string", "minLength": 1 },
+    "source_marketplace": {
+      "type": "string",
+      "enum": ["Alibaba", "Made-in-China", "IndiaMART", "Global Sources", "Direct"]
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string" }
+    },
+    "years_active": { "type": "number", "minimum": 0, "maximum": 60 },
+    "verified_status": { "type": "boolean" },
+    "response_rate": { "type": "number", "minimum": 0, "maximum": 1 },
+    "certifications": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "deal_history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["completed", "failed", "disputed"],
+      "properties": {
+        "completed": { "type": "integer", "minimum": 0 },
+        "failed": { "type": "integer", "minimum": 0 },
+        "disputed": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "risk_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "risk_band": { "type": "string", "enum": ["Low", "Medium", "High"] },
+    "risk_reasons": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  },
+  "examples": [
+    {
+      "supplier_id": "SUP-001",
+      "company_name": "GreenPack Manufacturing Sdn Bhd",
+      "country": "Malaysia",
+      "region": "Selangor",
+      "source_marketplace": "Alibaba",
+      "categories": ["paper cups", "paper packaging"],
+      "years_active": 11,
+      "verified_status": true,
+      "response_rate": 0.94,
+      "certifications": ["FDA", "ISO9001", "FSC"],
+      "deal_history": { "completed": 87, "failed": 1, "disputed": 1 },
+      "risk_score": 5,
+      "risk_band": "Low",
+      "risk_reasons": [
+        "11 years active: risk -20",
+        "Verified by marketplace: risk -15",
+        "Response rate 94%: risk -10",
+        "Certifications on file (FDA, ISO9001, FSC): risk -10",
+        "1 failed deal(s): risk +15",
+        "1 disputed deal(s): risk +10",
+        "21 completed deals: risk -15"
+      ]
+    }
+  ]
+}

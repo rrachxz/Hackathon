@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundersfees.dev/contracts/parsedSpec.schema.json",
+  "title": "ParsedSpec",
+  "description": "Structured buyer request produced by the Member 4 parsing engine. Every field is wrapped in {value, confidence, status}. Fields absent from the source text MUST be value null / confidence none / status missing - the engine never guesses.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product",
+    "specification",
+    "customisation",
+    "quantity",
+    "target_unit_price",
+    "currency",
+    "destination_port",
+    "destination_country",
+    "lead_time_days",
+    "raw_text",
+    "overall_confidence",
+    "missing_fields",
+    "source"
+  ],
+  "properties": {
+    "product": { "$ref": "#/$defs/fieldText" },
+    "specification": { "$ref": "#/$defs/fieldText" },
+    "customisation": { "$ref": "#/$defs/fieldText" },
+    "quantity": { "$ref": "#/$defs/fieldNumber" },
+    "target_unit_price": { "$ref": "#/$defs/fieldNumber" },
+    "currency": { "$ref": "#/$defs/fieldText" },
+    "destination_port": { "$ref": "#/$defs/fieldText" },
+    "destination_country": { "$ref": "#/$defs/fieldText" },
+    "lead_time_days": { "$ref": "#/$defs/fieldNumber" },
+    "raw_text": { "type": "string", "minLength": 1 },
+    "overall_confidence": {
+      "type": "string",
+      "enum": ["high", "medium", "low", "none"]
+    },
+    "missing_fields": {
+      "type": "array",
+      "items": { "type": "string" },
+      "uniqueItems": true
+    },
+    "source": { "type": "string", "enum": ["llm", "fallback"] }
+  },
+  "$defs": {
+    "confidence": { "type": "string", "enum": ["high", "medium", "low", "none"] },
+    "status": { "type": "string", "enum": ["ok", "missing", "uncertain"] },
+    "fieldText": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "confidence", "status"],
+      "properties": {
+        "value": { "type": ["string", "null"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "status": { "$ref": "#/$defs/status" }
+      }
+    },
+    "fieldNumber": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["value", "confidence", "status"],
+      "properties": {
+        "value": { "type": ["number", "null"] },
+        "confidence": { "$ref": "#/$defs/confidence" },
+        "status": { "$ref": "#/$defs/status" }
+      }
+    }
+  },
+  "examples": [
+    {
+      "product": { "value": "Kraft paper coffee cup", "confidence": "high", "status": "ok" },
+      "specification": { "value": "12oz, double wall", "confidence": "high", "status": "ok" },
+      "customisation": { "value": "Two-colour logo print", "confidence": "high", "status": "ok" },
+      "quantity": { "value": 5000, "confidence": "high", "status": "ok" },
+      "target_unit_price": { "value": 0.4, "confidence": "high", "status": "ok" },
+      "currency": { "value": "MYR", "confidence": "high", "status": "ok" },
+      "destination_port": { "value": "Port Klang", "confidence": "high", "status": "ok" },
+      "destination_country": { "value": "Malaysia", "confidence": "high", "status": "ok" },
+      "lead_time_days": { "value": 42, "confidence": "high", "status": "ok" },
+      "raw_text": "I need 5,000 kraft paper coffee cups, 12oz, double wall, printed with my logo in two colours. Delivered to Port Klang within six weeks. Budget around 40 sen a cup.",
+      "overall_confidence": "high",
+      "missing_fields": [],
+      "source": "fallback"
+    }
+  ]
+}

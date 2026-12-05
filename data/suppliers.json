@@ -1,0 +1,930 @@
+[
+  {
+    "supplier_id": "SUP-001",
+    "company_name": "GreenPack Manufacturing Sdn Bhd",
+    "country": "Malaysia",
+    "region": "Selangor",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper cups",
+      "paper packaging"
+    ],
+    "years_active": 11,
+    "verified_status": true,
+    "response_rate": 0.94,
+    "certifications": [
+      "FDA",
+      "ISO9001",
+      "FSC"
+    ],
+    "deal_history": {
+      "completed": 30,
+      "failed": 1,
+      "disputed": 1
+    },
+    "risk_score": 5,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "11 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 94%: risk -10",
+      "Certifications on file (FDA, ISO9001, FSC): risk -10",
+      "1 failed deal: risk +15",
+      "1 disputed deal: risk +10",
+      "30 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-002",
+    "company_name": "Penang Paper Cup Industries",
+    "country": "Malaysia",
+    "region": "Penang",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper cups"
+    ],
+    "years_active": 8,
+    "verified_status": true,
+    "response_rate": 0.9,
+    "certifications": [
+      "FDA",
+      "FSC"
+    ],
+    "deal_history": {
+      "completed": 64,
+      "failed": 0,
+      "disputed": 0
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "8 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 90%: risk -10",
+      "Certifications on file (FDA, FSC): risk -10",
+      "64 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-003",
+    "company_name": "Southern Cup Works",
+    "country": "Malaysia",
+    "region": "Johor",
+    "source_marketplace": "Global Sources",
+    "categories": [
+      "paper cups"
+    ],
+    "years_active": 5,
+    "verified_status": true,
+    "response_rate": 0.82,
+    "certifications": [
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 22,
+      "failed": 0,
+      "disputed": 1
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "5 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Response rate 82%: risk -10",
+      "Certifications on file (ISO9001): risk -10",
+      "1 disputed deal: risk +10",
+      "22 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-004",
+    "company_name": "Yiwu Bright Cup Co Ltd",
+    "country": "China",
+    "region": "Zhejiang",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper cups",
+      "paper packaging"
+    ],
+    "years_active": 7,
+    "verified_status": true,
+    "response_rate": 0.88,
+    "certifications": [
+      "FDA",
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 140,
+      "failed": 2,
+      "disputed": 1
+    },
+    "risk_score": 30,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "7 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Response rate 88%: risk -10",
+      "Certifications on file (FDA, ISO9001): risk -10",
+      "2 failed deals: risk +30",
+      "1 disputed deal: risk +10",
+      "140 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-005",
+    "company_name": "Guangdong FastCup Industrial",
+    "country": "China",
+    "region": "Guangdong",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper cups"
+    ],
+    "years_active": 4,
+    "verified_status": true,
+    "response_rate": 0.7,
+    "certifications": [
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 35,
+      "failed": 1,
+      "disputed": 2
+    },
+    "risk_score": 60,
+    "risk_band": "Medium",
+    "risk_reasons": [
+      "4 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Certifications on file (ISO9001): risk -10",
+      "Unit price is 43% below the paper cups median - unusually cheap: risk +25",
+      "1 failed deal: risk +15",
+      "2 disputed deals: risk +20",
+      "35 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-006",
+    "company_name": "Fujian EcoCup Packaging",
+    "country": "China",
+    "region": "Fujian",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper cups"
+    ],
+    "years_active": 6,
+    "verified_status": true,
+    "response_rate": 0.85,
+    "certifications": [
+      "FDA",
+      "ISO9001",
+      "FSC"
+    ],
+    "deal_history": {
+      "completed": 52,
+      "failed": 0,
+      "disputed": 0
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "6 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Response rate 85%: risk -10",
+      "Certifications on file (FDA, ISO9001, FSC): risk -10",
+      "52 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-007",
+    "company_name": "Gujarat Paper Converters",
+    "country": "India",
+    "region": "Gujarat",
+    "source_marketplace": "IndiaMART",
+    "categories": [
+      "paper cups"
+    ],
+    "years_active": 9,
+    "verified_status": false,
+    "response_rate": 0.66,
+    "certifications": [
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 28,
+      "failed": 1,
+      "disputed": 0
+    },
+    "risk_score": 30,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "9 years active: risk -20",
+      "Not verified by marketplace: risk +10",
+      "Certifications on file (ISO9001): risk -10",
+      "1 failed deal: risk +15",
+      "28 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-008",
+    "company_name": "Chennai Cup & Carton",
+    "country": "India",
+    "region": "Tamil Nadu",
+    "source_marketplace": "IndiaMART",
+    "categories": [
+      "paper cups",
+      "paper packaging"
+    ],
+    "years_active": 3,
+    "verified_status": false,
+    "response_rate": 0.58,
+    "certifications": [],
+    "deal_history": {
+      "completed": 12,
+      "failed": 1,
+      "disputed": 1
+    },
+    "risk_score": 65,
+    "risk_band": "Medium",
+    "risk_reasons": [
+      "3 years active: risk -10",
+      "Not verified by marketplace: risk +10",
+      "No relevant certifications on file: risk +5",
+      "1 failed deal: risk +15",
+      "1 disputed deal: risk +10",
+      "12 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-009",
+    "company_name": "Saigon Cup JSC",
+    "country": "Vietnam",
+    "region": "Binh Duong",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper cups"
+    ],
+    "years_active": 6,
+    "verified_status": true,
+    "response_rate": 0.8,
+    "certifications": [
+      "FDA"
+    ],
+    "deal_history": {
+      "completed": 40,
+      "failed": 3,
+      "disputed": 2
+    },
+    "risk_score": 55,
+    "risk_band": "Medium",
+    "risk_reasons": [
+      "6 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Response rate 80%: risk -10",
+      "Certifications on file (FDA): risk -10",
+      "3 failed deals: risk +45",
+      "2 disputed deals: risk +20",
+      "40 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-010",
+    "company_name": "Hanoi Paper Products",
+    "country": "Vietnam",
+    "region": "Hanoi",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper cups"
+    ],
+    "years_active": 4,
+    "verified_status": false,
+    "response_rate": 0.62,
+    "certifications": [
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 18,
+      "failed": 0,
+      "disputed": 1
+    },
+    "risk_score": 35,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "4 years active: risk -10",
+      "Not verified by marketplace: risk +10",
+      "Certifications on file (ISO9001): risk -10",
+      "1 disputed deal: risk +10",
+      "18 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-011",
+    "company_name": "Dhaka Paper Mills",
+    "country": "Bangladesh",
+    "region": "Dhaka",
+    "source_marketplace": "Direct",
+    "categories": [
+      "paper cups",
+      "paper bags"
+    ],
+    "years_active": 7,
+    "verified_status": true,
+    "response_rate": 0.76,
+    "certifications": [
+      "ISO9001",
+      "HACCP"
+    ],
+    "deal_history": {
+      "completed": 31,
+      "failed": 1,
+      "disputed": 0
+    },
+    "risk_score": 15,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "7 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Certifications on file (ISO9001, HACCP): risk -10",
+      "1 failed deal: risk +15",
+      "31 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-012",
+    "company_name": "Chittagong Packaging Ltd",
+    "country": "Bangladesh",
+    "region": "Chittagong",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper cups"
+    ],
+    "years_active": 2,
+    "verified_status": false,
+    "response_rate": 0.38,
+    "certifications": [],
+    "deal_history": {
+      "completed": 5,
+      "failed": 1,
+      "disputed": 1
+    },
+    "risk_score": 100,
+    "risk_band": "High",
+    "risk_reasons": [
+      "2 years active: risk +15",
+      "Not verified by marketplace: risk +10",
+      "Response rate 38%: risk +15",
+      "No relevant certifications on file: risk +5",
+      "1 failed deal: risk +15",
+      "1 disputed deal: risk +10",
+      "5 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-013",
+    "company_name": "Shenzhen BoxPro Packaging",
+    "country": "China",
+    "region": "Guangdong",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper packaging"
+    ],
+    "years_active": 10,
+    "verified_status": true,
+    "response_rate": 0.92,
+    "certifications": [
+      "ISO9001",
+      "FSC"
+    ],
+    "deal_history": {
+      "completed": 210,
+      "failed": 1,
+      "disputed": 0
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "10 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 92%: risk -10",
+      "Certifications on file (ISO9001, FSC): risk -10",
+      "1 failed deal: risk +15",
+      "210 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-014",
+    "company_name": "Ningbo Carton Group",
+    "country": "China",
+    "region": "Ningbo",
+    "source_marketplace": "Made-in-China",
+    "categories": [
+      "paper packaging"
+    ],
+    "years_active": 8,
+    "verified_status": true,
+    "response_rate": 0.87,
+    "certifications": [
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 96,
+      "failed": 0,
+      "disputed": 1
+    },
+    "risk_score": 15,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "8 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 87%: risk -10",
+      "Certifications on file (ISO9001): risk -10",
+      "Unit price is 43% below the paper packaging median - unusually cheap: risk +25",
+      "1 disputed deal: risk +10",
+      "96 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-015",
+    "company_name": "Mumbai Corrugated Industries",
+    "country": "India",
+    "region": "Maharashtra",
+    "source_marketplace": "IndiaMART",
+    "categories": [
+      "paper packaging"
+    ],
+    "years_active": 6,
+    "verified_status": false,
+    "response_rate": 0.71,
+    "certifications": [
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 44,
+      "failed": 1,
+      "disputed": 1
+    },
+    "risk_score": 50,
+    "risk_band": "Medium",
+    "risk_reasons": [
+      "6 years active: risk -10",
+      "Not verified by marketplace: risk +10",
+      "Certifications on file (ISO9001): risk -10",
+      "1 failed deal: risk +15",
+      "1 disputed deal: risk +10",
+      "44 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-016",
+    "company_name": "KL Box & Board Sdn Bhd",
+    "country": "Malaysia",
+    "region": "Selangor",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper packaging"
+    ],
+    "years_active": 9,
+    "verified_status": true,
+    "response_rate": 0.89,
+    "certifications": [
+      "FSC",
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 73,
+      "failed": 0,
+      "disputed": 0
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "9 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 89%: risk -10",
+      "Certifications on file (FSC, ISO9001): risk -10",
+      "73 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-017",
+    "company_name": "Northern Packaging Penang",
+    "country": "Malaysia",
+    "region": "Penang",
+    "source_marketplace": "Global Sources",
+    "categories": [
+      "paper packaging",
+      "paper bags"
+    ],
+    "years_active": 9,
+    "verified_status": true,
+    "response_rate": 0.88,
+    "certifications": [
+      "FSC",
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 60,
+      "failed": 0,
+      "disputed": 0
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "9 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 88%: risk -10",
+      "Certifications on file (FSC, ISO9001): risk -10",
+      "60 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-018",
+    "company_name": "Vietnam Box Factory",
+    "country": "Vietnam",
+    "region": "Ho Chi Minh City",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper packaging"
+    ],
+    "years_active": 3,
+    "verified_status": true,
+    "response_rate": 0.74,
+    "certifications": [
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 15,
+      "failed": 0,
+      "disputed": 1
+    },
+    "risk_score": 10,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "3 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Certifications on file (ISO9001): risk -10",
+      "1 disputed deal: risk +10",
+      "15 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-019",
+    "company_name": "Bengal Carton Industries",
+    "country": "Bangladesh",
+    "region": "Dhaka",
+    "source_marketplace": "Direct",
+    "categories": [
+      "paper packaging"
+    ],
+    "years_active": 5,
+    "verified_status": false,
+    "response_rate": 0.55,
+    "certifications": [],
+    "deal_history": {
+      "completed": 9,
+      "failed": 1,
+      "disputed": 0
+    },
+    "risk_score": 55,
+    "risk_band": "Medium",
+    "risk_reasons": [
+      "5 years active: risk -10",
+      "Not verified by marketplace: risk +10",
+      "No relevant certifications on file: risk +5",
+      "1 failed deal: risk +15",
+      "9 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-020",
+    "company_name": "Zhejiang Gift Box Co",
+    "country": "China",
+    "region": "Zhejiang",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper packaging"
+    ],
+    "years_active": 12,
+    "verified_status": true,
+    "response_rate": 0.81,
+    "certifications": [
+      "FSC"
+    ],
+    "deal_history": {
+      "completed": 88,
+      "failed": 2,
+      "disputed": 2
+    },
+    "risk_score": 30,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "12 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 81%: risk -10",
+      "Certifications on file (FSC): risk -10",
+      "2 failed deals: risk +30",
+      "2 disputed deals: risk +20",
+      "88 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-021",
+    "company_name": "Hebei Paper Bag Works",
+    "country": "China",
+    "region": "Hebei",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper bags"
+    ],
+    "years_active": 7,
+    "verified_status": true,
+    "response_rate": 0.83,
+    "certifications": [
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 60,
+      "failed": 1,
+      "disputed": 0
+    },
+    "risk_score": 5,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "7 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Response rate 83%: risk -10",
+      "Certifications on file (ISO9001): risk -10",
+      "1 failed deal: risk +15",
+      "60 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-022",
+    "company_name": "Delhi Kraft Bags",
+    "country": "India",
+    "region": "Delhi",
+    "source_marketplace": "IndiaMART",
+    "categories": [
+      "paper bags"
+    ],
+    "years_active": 5,
+    "verified_status": false,
+    "response_rate": 0.64,
+    "certifications": [],
+    "deal_history": {
+      "completed": 20,
+      "failed": 1,
+      "disputed": 1
+    },
+    "risk_score": 65,
+    "risk_band": "Medium",
+    "risk_reasons": [
+      "5 years active: risk -10",
+      "Not verified by marketplace: risk +10",
+      "No relevant certifications on file: risk +5",
+      "1 failed deal: risk +15",
+      "1 disputed deal: risk +10",
+      "20 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-023",
+    "company_name": "Ipoh Paper Bag Sdn Bhd",
+    "country": "Malaysia",
+    "region": "Perak",
+    "source_marketplace": "Direct",
+    "categories": [
+      "paper bags"
+    ],
+    "years_active": 4,
+    "verified_status": true,
+    "response_rate": 0.79,
+    "certifications": [
+      "FSC"
+    ],
+    "deal_history": {
+      "completed": 26,
+      "failed": 0,
+      "disputed": 0
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "4 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Certifications on file (FSC): risk -10",
+      "26 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-024",
+    "company_name": "Padma Bag Manufacturing",
+    "country": "Bangladesh",
+    "region": "Dhaka",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "paper bags"
+    ],
+    "years_active": 6,
+    "verified_status": false,
+    "response_rate": 0.52,
+    "certifications": [
+      "HACCP"
+    ],
+    "deal_history": {
+      "completed": 14,
+      "failed": 2,
+      "disputed": 1
+    },
+    "risk_score": 65,
+    "risk_band": "Medium",
+    "risk_reasons": [
+      "6 years active: risk -10",
+      "Not verified by marketplace: risk +10",
+      "Certifications on file (HACCP): risk -10",
+      "2 failed deals: risk +30",
+      "1 disputed deal: risk +10",
+      "14 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-025",
+    "company_name": "Dhaka Apparel Export",
+    "country": "Bangladesh",
+    "region": "Dhaka",
+    "source_marketplace": "Direct",
+    "categories": [
+      "garments"
+    ],
+    "years_active": 8,
+    "verified_status": true,
+    "response_rate": 0.86,
+    "certifications": [
+      "ISO9001",
+      "OEKO-TEX"
+    ],
+    "deal_history": {
+      "completed": 120,
+      "failed": 1,
+      "disputed": 0
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "8 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 86%: risk -10",
+      "Certifications on file (ISO9001): risk -10",
+      "1 failed deal: risk +15",
+      "120 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-026",
+    "company_name": "Tirupur Knitwear",
+    "country": "India",
+    "region": "Tamil Nadu",
+    "source_marketplace": "IndiaMART",
+    "categories": [
+      "garments"
+    ],
+    "years_active": 10,
+    "verified_status": true,
+    "response_rate": 0.91,
+    "certifications": [
+      "OEKO-TEX",
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 180,
+      "failed": 0,
+      "disputed": 1
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "10 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 91%: risk -10",
+      "Certifications on file (ISO9001): risk -10",
+      "1 disputed deal: risk +10",
+      "180 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-027",
+    "company_name": "Saigon Garment Co",
+    "country": "Vietnam",
+    "region": "Ho Chi Minh City",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "garments"
+    ],
+    "years_active": 4,
+    "verified_status": false,
+    "response_rate": 0.68,
+    "certifications": [],
+    "deal_history": {
+      "completed": 22,
+      "failed": 1,
+      "disputed": 0
+    },
+    "risk_score": 55,
+    "risk_band": "Medium",
+    "risk_reasons": [
+      "4 years active: risk -10",
+      "Not verified by marketplace: risk +10",
+      "No relevant certifications on file: risk +5",
+      "1 failed deal: risk +15",
+      "22 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-028",
+    "company_name": "Taizhou Plastics Manufacturing",
+    "country": "China",
+    "region": "Zhejiang",
+    "source_marketplace": "Alibaba",
+    "categories": [
+      "plastic containers"
+    ],
+    "years_active": 9,
+    "verified_status": true,
+    "response_rate": 0.9,
+    "certifications": [
+      "FDA",
+      "ISO9001"
+    ],
+    "deal_history": {
+      "completed": 150,
+      "failed": 0,
+      "disputed": 0
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "9 years active: risk -20",
+      "Verified by marketplace: risk -15",
+      "Response rate 90%: risk -10",
+      "Certifications on file (FDA, ISO9001): risk -10",
+      "150 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-029",
+    "company_name": "Selangor Plastic Moulding",
+    "country": "Malaysia",
+    "region": "Selangor",
+    "source_marketplace": "Direct",
+    "categories": [
+      "plastic containers"
+    ],
+    "years_active": 6,
+    "verified_status": true,
+    "response_rate": 0.84,
+    "certifications": [
+      "FDA"
+    ],
+    "deal_history": {
+      "completed": 48,
+      "failed": 0,
+      "disputed": 0
+    },
+    "risk_score": 0,
+    "risk_band": "Low",
+    "risk_reasons": [
+      "6 years active: risk -10",
+      "Verified by marketplace: risk -15",
+      "Response rate 84%: risk -10",
+      "Certifications on file (FDA): risk -10",
+      "48 completed deals: risk -15"
+    ]
+  },
+  {
+    "supplier_id": "SUP-030",
+    "company_name": "Ahmedabad Polymers",
+    "country": "India",
+    "region": "Gujarat",
+    "source_marketplace": "IndiaMART",
+    "categories": [
+      "plastic containers"
+    ],
+    "years_active": 3,
+    "verified_status": false,
+    "response_rate": 0.6,
+    "certifications": [],
+    "deal_history": {
+      "completed": 11,
+      "failed": 1,
+      "disputed": 0
+    },
+    "risk_score": 55,
+    "risk_band": "Medium",
+    "risk_reasons": [
+      "3 years active: risk -10",
+      "Not verified by marketplace: risk +10",
+      "No relevant certifications on file: risk +5",
+      "1 failed deal: risk +15",
+      "11 completed deals: risk -15"
+    ]
+  }
+]

@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundersfees.dev/contracts/listing.schema.json",
+  "title": "Listing",
+  "description": "A supplier product listing offered on a marketplace. Prices are per unit in the listing currency.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "listing_id",
+    "supplier_id",
+    "product_title",
+    "category",
+    "attributes",
+    "unit_price_min",
+    "unit_price_max",
+    "currency",
+    "moq",
+    "lead_time_days",
+    "customisation_available",
+    "tooling_cost",
+    "unit_weight_grams"
+  ],
+  "properties": {
+    "listing_id": { "type": "string", "pattern": "^LST-[0-9]{3,}$" },
+    "supplier_id": { "type": "string", "pattern": "^SUP-[0-9]{3,}$" },
+    "product_title": { "type": "string", "minLength": 1 },
+    "category": {
+      "type": "string",
+      "enum": [
+        "paper cups",
+        "paper packaging",
+        "paper bags",
+        "garments",
+        "plastic containers"
+      ]
+    },
+    "attributes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "material",
+        "size",
+        "finish",
+        "wall_type",
+        "print_colours_max"
+      ],
+      "properties": {
+        "material": { "type": ["string", "null"] },
+        "size": { "type": ["string", "null"] },
+        "finish": { "type": ["string", "null"] },
+        "wall_type": { "type": ["string", "null"] },
+        "print_colours_max": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "unit_price_min": { "type": "number", "minimum": 0 },
+    "unit_price_max": { "type": "number", "minimum": 0 },
+    "currency": { "type": "string", "enum": ["USD", "MYR", "CNY", "INR", "BDT"] },
+    "moq": { "type": "integer", "minimum": 1 },
+    "lead_time_days": { "type": "integer", "minimum": 1 },
+    "customisation_available": { "type": "boolean" },
+    "tooling_cost": { "type": "number", "minimum": 0 },
+    "unit_weight_grams": { "type": "number", "minimum": 0 }
+  },
+  "examples": [
+    {
+      "listing_id": "LST-001",
+      "supplier_id": "SUP-001",
+      "product_title": "12oz Double Wall Kraft Paper Coffee Cup with Logo Print",
+      "category": "paper cups",
+      "attributes": {
+        "material": "kraft paper",
+        "size": "12oz",
+        "finish": "matte",
+        "wall_type": "double wall",
+        "print_colours_max": 6
+      },
+      "unit_price_min": 0.34,
+      "unit_price_max": 0.39,
+      "currency": "MYR",
+      "moq": 3000,
+      "lead_time_days": 30,
+      "customisation_available": true,
+      "tooling_cost": 0,
+      "unit_weight_grams": 14.5
+    }
+  ]
+}

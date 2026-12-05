@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://foundersfees.dev/contracts/matchResult.schema.json",
+  "title": "MatchResult",
+  "description": "One ranked supplier/listing match returned by the Member 4 matching engine. All scores are 0-100.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "listing_id",
+    "supplier_id",
+    "rank",
+    "match_score",
+    "spec_score",
+    "price_score",
+    "moq_score",
+    "lead_time_score",
+    "risk_score",
+    "risk_band",
+    "risk_reasons",
+    "explanation",
+    "price_vs_target_pct",
+    "lead_time_buffer_days",
+    "flags"
+  ],
+  "properties": {
+    "listing_id": { "type": "string" },
+    "supplier_id": { "type": "string" },
+    "rank": { "type": "integer", "minimum": 1 },
+    "match_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "spec_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "price_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "moq_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "lead_time_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "risk_score": { "type": "number", "minimum": 0, "maximum": 100 },
+    "risk_band": { "type": "string", "enum": ["Low", "Medium", "High"] },
+    "risk_reasons": { "type": "array", "items": { "type": "string" } },
+    "explanation": { "type": "string", "minLength": 1 },
+    "price_vs_target_pct": { "type": ["number", "null"] },
+    "lead_time_buffer_days": { "type": ["number", "null"] },
+    "flags": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "examples": [
+    {
+      "listing_id": "LST-001",
+      "supplier_id": "SUP-001",
+      "rank": 1,
+      "match_score": 87,
+      "spec_score": 100,
+      "price_score": 75,
+      "moq_score": 100,
+      "lead_time_score": 100,
+      "risk_score": 19,
+      "risk_band": "Low",
+      "risk_reasons": [
+        "11 years active: risk -20",
+        "Verified by marketplace: risk -15"
+      ],
+      "explanation": "87% Match - Meets your 12oz double-wall spec and prints two colours. MOQ of 3,000 is below your 5,000. Lead time of 30 days leaves you 12 days of buffer. Unit price is 8% above your target. Low risk: verified supplier with 11 years active.",
+      "price_vs_target_pct": 8,
+      "lead_time_buffer_days": 12,
+      "flags": []
+    }
+  ]
+}
