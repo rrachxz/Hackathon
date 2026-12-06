@@ -1,9 +1,11 @@
 /**
- * llmClient.js - calls ONE LLM API for structured extraction of a parsedSpec.
+ * llmClient.js - calls ONE OpenAI-compatible LLM endpoint for structured extraction
+ * of a parsedSpec.
  *
- * Provider and key come from the environment ONLY (LLM_PROVIDER, LLM_API_KEY,
- * optional LLM_MODEL). No key -> callLlm() rejects immediately and the parser
- * silently falls back to the rule-based parser. 8s timeout, 1 retry.
+ * Config comes from the environment ONLY (LLM_BASE_URL, LLM_MODEL, LLM_API_KEY),
+ * loaded from the project root .env when missing. No key -> callLlm() rejects
+ * immediately and parser.js falls back to the rule-based parser. 8s timeout,
+ * 1 retry.
  *
  * Never log or return the API key. Never throw on missing config at import time.
  */
@@ -13,36 +15,67 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const schemaPath = join(here, '..', '..', 'contracts', 'parsedSpec.schema.json');
 
 export const TIMEOUT_MS = 8000;
 export const MAX_RETRIES = 1;
 
-const OPENAI_STYLE_ENDPOINTS = {
-  openai: { url: 'https://api.openai.com/v1/chat/completions', model: 'gpt-4o-mini' },
-  groq: { url: 'https://api.groq.com/openai/v1/chat/completions', model: 'llama-3.3-70b-versatile' },
-  openrouter: { url: 'https://openrouter.ai/api/v1/chat/completions', model: 'openai/gpt-4o-mini' },
-  together: { url: 'https://api.together.xyz/v1/chat/completions', model: 'meta-llama/Llama-3.3-70B-Instruct-Turbo' },
-  deepseek: { url: 'https://api.deepseek.com/chat/completions', model: 'deepseek-chat' },
-  mistral: { url: 'https://api.mistral.ai/v1/chat/completions', model: 'mistral-small-latest' },
-};
+// If the configured model has been retired by the provider (404 model_not_found),
+// try these OpenAI-compatible models on the same endpoint before falling back to
+// the rule parser. This only reacts to an unknown model, never to bad input.
+export const MODEL_FALLBACKS = ['openai/gpt-oss-120b', 'qwen/qwen3.8-27b'];
+
+/** Tiny .env parser: fills process.env only for keys that are not already set. */
+function loadDotEnv() {
+  if (process.env.LLM_API_KEY && process.env.LLM_BASE_URL) return;
+  try {
+    const content = readFileSync(join(here, '..', '..', '.env'), 'utf8');
+    for (const line of content.split(/\r?\n/)) {
+      const match = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*?)\s*$/);
+      if (!match) continue;
+      if (process.env[match[1]]) continue;
+      let value = match[2];
+      if (
+        (value.startsWith('"') && value.endsWith('"')) ||
+        (value.startsWith("'") && value.endsWith("'"))
+      ) {
+        value = value.slice(1, -1);
+      }
+      process.env[match[1]] = value;
+    }
+  } catch {
+    // No .env file: caller simply gets "LLM_API_KEY not set" and falls back.
+  }
+}
 
 const SYSTEM_PROMPT = `You extract structured sourcing requirements from a buyer message for a B2B import platform.
 
 Rules:
 - Extract ONLY what is written in the text. Never guess or invent a value.
-- If a field is not present, return value null, confidence "none", status "missing".
-- Convert "sen" to MYR: 40 sen = 0.40 MYR.
+- If a field is not present, return {"value": null, "confidence": "none", "status": "missing"}.
+- Convert "sen" to MYR: 40 sen = 0.40 MYR. Convert "taka"/"tk" to BDT.
 - Convert weeks to days: 6 weeks = 42 days.
 - Expand shorthand like "5k" to 5000.
-- Currency must be an uppercase ISO code (MYR, USD, CNY, INR, BDT) only when the text states or implies it via a price unit.
-- destination_country must come from a stated country or a stated known port.
-- Give each field a confidence of "high", "medium", "low" or "none".
-- Return ONLY the JSON object matching the schema. No prose.`;
+- currency is an uppercase ISO code (MYR, USD, CNY, INR, BDT) only when stated by a price unit.
+- destination_country may come from a stated country OR from the country of a stated known port (e.g. Port Klang -> Malaysia).
+- Numbers must be JSON numbers, not strings.
+- Give each field a confidence of "high", "medium", "low" or "none"; status is "ok" unless the field is missing.
+- product is a short singular noun phrase, e.g. "Kraft paper coffee cup".
+- specification holds size/material/wall/finish only, e.g. "12oz, double wall"; do not repeat printing or customisation there.
+- customisation holds printing/branding as a short label, e.g. "Two-colour logo print" (spell the count as a word).
+- Return ONLY the JSON object. No prose, no markdown.
 
-function loadSchema() {
-  return JSON.parse(readFileSync(schemaPath, 'utf8'));
-}
+JSON shape:
+{
+  "product": {"value": string|null, "confidence": string, "status": string},
+  "specification": {"value": string|null, "confidence": string, "status": string},
+  "customisation": {"value": string|null, "confidence": string, "status": string},
+  "quantity": {"value": number|null, "confidence": string, "status": string},
+  "target_unit_price": {"value": number|null, "confidence": string, "status": string},
+  "currency": {"value": string|null, "confidence": string, "status": string},
+  "destination_port": {"value": string|null, "confidence": string, "status": string},
+  "destination_country": {"value": string|null, "confidence": string, "status": string},
+  "lead_time_days": {"value": number|null, "confidence": string, "status": string}
+}`;
 
 function abortAfter(ms) {
   const controller = new AbortController();
@@ -50,21 +83,8 @@ function abortAfter(ms) {
   return { signal: controller.signal, done: () => clearTimeout(timer) };
 }
 
-async function callOpenAiStyle({ url, model, apiKey, userContent }) {
-  const schema = loadSchema();
-  const body = {
-    model,
-    temperature: 0,
-    messages: [
-      { role: 'system', content: SYSTEM_PROMPT },
-      { role: 'user', content: `Buyer message:\n"""${userContent}"""` },
-    ],
-    response_format: {
-      type: 'json_schema',
-      json_schema: { name: 'parsed_spec', strict: false, schema },
-    },
-  };
-
+async function callChatCompletions({ baseUrl, model, apiKey, userContent }) {
+  const url = `${baseUrl.replace(/\/+$/, '')}/chat/completions`;
   const { signal, done } = abortAfter(TIMEOUT_MS);
   try {
     const res = await fetch(url, {
@@ -73,58 +93,29 @@ async function callOpenAiStyle({ url, model, apiKey, userContent }) {
         'content-type': 'application/json',
         authorization: `Bearer ${apiKey}`,
       },
-      body: JSON.stringify(body),
-      signal,
-    });
-    if (!res.ok) {
-      const text = await res.text().catch(() => '');
-      throw new Error(`LLM provider responded ${res.status}: ${text.slice(0, 200)}`);
-    }
-    const json = await res.json();
-    const content = json?.choices?.[0]?.message?.content;
-    if (!content) throw new Error('LLM response had no message content');
-    return JSON.parse(content);
-  } finally {
-    done();
-  }
-}
-
-async function callAnthropic({ apiKey, model, userContent }) {
-  const schema = loadSchema();
-  const { signal, done } = abortAfter(TIMEOUT_MS);
-  try {
-    const res = await fetch('https://api.anthropic.com/v1/messages', {
-      method: 'POST',
-      headers: {
-        'content-type': 'application/json',
-        'x-api-key': apiKey,
-        'anthropic-version': '2023-06-01',
-      },
       body: JSON.stringify({
         model,
-        max_tokens: 2048,
         temperature: 0,
-        system: SYSTEM_PROMPT,
-        tools: [
-          {
-            name: 'emit_parsed_spec',
-            description: 'Return the extracted specification.',
-            input_schema: schema,
-          },
+        response_format: { type: 'json_object' },
+        messages: [
+          { role: 'system', content: SYSTEM_PROMPT },
+          { role: 'user', content: `Buyer message:\n"""${userContent}"""` },
         ],
-        tool_choice: { type: 'tool', name: 'emit_parsed_spec' },
-        messages: [{ role: 'user', content: `Buyer message:\n"""${userContent}"""` }],
       }),
       signal,
     });
     if (!res.ok) {
       const text = await res.text().catch(() => '');
-      throw new Error(`LLM provider responded ${res.status}: ${text.slice(0, 200)}`);
+      const error = new Error(`LLM provider responded ${res.status}: ${text.slice(0, 200)}`);
+      error.modelUnavailable = res.status === 404 && /model|not found|not_found/i.test(text);
+      throw error;
     }
     const json = await res.json();
-    const toolUse = json?.content?.find?.((part) => part.type === 'tool_use');
-    if (!toolUse?.input) throw new Error('Anthropic response had no tool_use payload');
-    return toolUse.input;
+    const content = json?.choices?.[0]?.message?.content;
+    if (!content) throw new Error('LLM response had no message content');
+    const parsed = JSON.parse(content);
+    if (!parsed || typeof parsed !== 'object') throw new Error('LLM returned non-object JSON');
+    return parsed;
   } finally {
     done();
   }
@@ -132,34 +123,29 @@ async function callAnthropic({ apiKey, model, userContent }) {
 
 /**
  * Call the configured LLM once (with 1 retry) and return the raw object.
- * Rejects when there is no key, an unknown provider, a timeout or a bad response.
+ * Rejects when there is no key, a timeout or an invalid/unusable response.
  */
 export async function callLlm(rawText) {
-  const provider = (process.env.LLM_PROVIDER ?? 'openai').toLowerCase();
+  loadDotEnv();
+
   const apiKey = process.env.LLM_API_KEY;
+  const baseUrl = process.env.LLM_BASE_URL;
   if (!apiKey) throw new Error('LLM_API_KEY not set - using fallback parser');
+  if (!baseUrl) throw new Error('LLM_BASE_URL not set - using fallback parser');
+  const configured = process.env.LLM_MODEL;
+  const models = configured ? [configured, ...MODEL_FALLBACKS.filter((m) => m !== configured)] : MODEL_FALLBACKS;
 
   let lastError;
-  for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
-    try {
-      if (provider === 'anthropic') {
-        return await callAnthropic({
-          apiKey,
-          model: process.env.LLM_MODEL ?? 'claude-3-5-haiku-latest',
-          userContent: rawText,
-        });
+  for (const model of models) {
+    for (let attempt = 0; attempt <= MAX_RETRIES; attempt++) {
+      try {
+        return await callChatCompletions({ baseUrl, model, apiKey, userContent: rawText });
+      } catch (err) {
+        lastError = err;
+        if (err.modelUnavailable) break; // this model does not exist: try the next one
       }
-      const endpoint = OPENAI_STYLE_ENDPOINTS[provider];
-      if (!endpoint) throw new Error(`Unsupported LLM_PROVIDER "${provider}"`);
-      return await callOpenAiStyle({
-        url: endpoint.url,
-        model: process.env.LLM_MODEL ?? endpoint.model,
-        apiKey,
-        userContent: rawText,
-      });
-    } catch (err) {
-      lastError = err;
     }
+    if (!lastError?.modelUnavailable) break;
   }
   throw lastError;
 }
